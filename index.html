@@ -1,0 +1,226 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">SC</div>
+            <div>
+                <strong>Smart Campus</strong>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="nav">
+            <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-item" data-page="students">♙ Students</button>
+            <button class="nav-item" data-page="books">▤ Books</button>
+            <button class="nav-item" data-page="issue">⇄ Issue Book</button>
+            <button class="nav-item" data-page="issued">☷ Issued Books</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <b>Administrator</b>
+                    <span>Campus Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="menuToggle">☰</button>
+
+            <div>
+                <div class="eyebrow">SMART CAMPUS / OVERVIEW</div>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="status-pill">
+                <i></i> System Online
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+
+            <div class="welcome-row">
+                <div>
+                    <h2>Welcome back, Admin 👋</h2>
+                    <p>Here's what's happening in your campus library today.</p>
+                </div>
+
+                <button class="btn btn-light" id="refreshDashboard">
+                    ↻ Refresh Data
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">Total Students</div>
+                    <strong id="statStudents">—</strong>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Total Books</div>
+                    <strong id="statBooks">—</strong>
+                    <small>Books in collection</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Books Issued</div>
+                    <strong id="statIssued">—</strong>
+                    <small>Currently on loan</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">Available Books</div>
+                    <strong id="statAvailable">—</strong>
+                    <small>Ready to be issued</small>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+                    <p>Common library tasks</p>
+
+                    <div class="quick-actions">
+                        <button class="quick-card" data-go="students">
+                            <span class="quick-icon">＋</span>
+                            <b>Add a Student</b>
+                            <small>Register a new student</small>
+                        </button>
+
+                        <button class="quick-card" data-go="books">
+                            <span class="quick-icon">＋</span>
+                            <b>Add a Book</b>
+                            <small>Expand your collection</small>
+                        </button>
+
+                        <button class="quick-card" data-go="issue">
+                            <span class="quick-icon">⇄</span>
+                            <b>Issue a Book</b>
+                            <small>Assign a book to a student</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel tip-panel">
+                    <h3>Your Library, In One Place.</h3>
+                    <p>
+                        Keep student records organized, track your book
+                        collection, and manage issued books from one workspace.
+                    </p>
+                    <button class="text-btn" data-go="issued">
+                        View Issued Books →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Recently Added Students</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>EMAIL</th>
+                                <th>COURSE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentStudents">
+                            <tr>
+                                <td colspan="3">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="page" id="page-students">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Add, view and manage registered students.</p>
+                </div>
+
+                <button class="btn btn-primary" id="showStudentForm">
+                    + Add New Student
+                </button>
+            </div>
+
+            <div class="panel hidden" id="studentFormPanel">
+
+                <h3>Add New Student</h3>
+
+                <form id="studentForm" class="form-grid">
+
+                    <label>
+                        Full Name
+                        <input name="name" required placeholder="Enter student name">
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input name="email" type="email" required placeholder="Enter email">
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input name="phone" placeholder="Enter phone number">
+                    </label>
+
+                    <label>
+                        Course / Department
+                        <input name="course" placeholder="Enter course">
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Save Student
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>All Students</h3>
+                    <button class="btn btn-light" id="reloadStudents">
+                        ↻ Reload
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th
